@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover, maximum-scale=2.0">
+    <meta name="description" content="幻兽帕鲁Palworld玩家攻略网站 - 交互式地图、帕鲁图鉴、配种计算器、BOSS打法、基地建设、机制详解">
+    <meta name="keywords" content="幻兽帕鲁,Palworld,攻略,地图,配种,帕鲁图鉴,BOSS,基地,帕鲁之魂">
+    <title>幻兽帕鲁攻略站 | Palworld Guide</title>
+    <style>
+        :root {
+            --bg-primary: #0f1119;
+            --bg-secondary: #161b26;
+            --bg-card: #1c2130;
+            --bg-input: #252b3a;
+            --text-primary: #edf0f5;
+            --text-secondary: #bcc3d0;
+            --text-muted: #7c8493;
+            --accent: #f0a840;
+            --accent2: #4ecdc4;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --info: #5dade2;
+            --border: #2a3142;
+            --border-light: #3a4358;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px rgba(240, 168, 64, 0.15);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --radius-xs: 7px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-heading: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-body: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --nav-height: 60px;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-height) + 20px);
+        }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+            background-image: radial-gradient(ellipse at 15% 25%, rgba(240, 168, 64, 0.03) 0%, transparent 55%), radial-gradient(ellipse at 85% 70%, rgba(78, 205, 196, 0.03) 0%, transparent 55%);
+        }
+
+        /* 版本横幅 */
+        .ver-banner {
+            background: rgba(240, 168, 64, 0.15);
+            border-bottom: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .ver-banner .close-ban {
+            background: none;
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+        .ver-banner .close-ban:hover {
+            background: rgba(240, 168, 64, 0.2);
+        }
+
+        /* 导航 */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(22, 27, 38, 0.93);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 8px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--accent);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-logo .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #f0a840, #e87d20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 16px rgba(240, 168, 64, 0.4);
+        }
+        .nav-search-wrap {
+            flex: 1;
+            max-width: 360px;
+            position: relative;
+        }
+        .nav-search {
+            width: 100%;
+            padding: 8px 14px 8px 38px;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            transition: var(--transition);
+            outline: none;
+            font-family: var(--font-body);
+        }
+        .nav-search:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(240, 168, 64, 0.1);
+        }
+        .nav-search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            font-size: 1rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1px;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-links li a {
+            display: block;
+            padding: 6px 10px;
+            border-radius: 50px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            transition: var(--transition);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: var(--accent);
+            background: rgba(240, 168, 64, 0.1);
+        }
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+        }
+
+        /* 布局 */
+        .app-wrap {
+            display: flex;
+            max-width: 1440px;
+            margin: 0 auto;
+            min-height: calc(100vh - var(--nav-height) - 36px);
+        }
+        .sidebar {
+            width: var(--sidebar-width);
+            flex-shrink: 0;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 16px 12px;
+            position: sticky;
+            top: var(--nav-height);
+            height: calc(100vh - var(--nav-height));
+            overflow-y: auto;
+            transition: 0.3s;
+            z-index: 500;
+        }
+        .sidebar-title {
+            font-weight: 700;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            padding-left: 6px;
+        }
+        .sidebar-nav {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .sidebar-nav li a {
+            display: block;
+            padding: 7px 11px;
+            border-radius: var(--radius-xs);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.82rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-nav li a:hover,
+        .sidebar-nav li a.sidebar-active {
+            color: var(--accent);
+            background: rgba(240, 168, 64, 0.08);
+            border-left-color: var(--accent);
+        }
+        .sidebar-toc {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+        .sidebar-toc a {
+            font-size: 0.76rem;
+            padding: 4px 8px;
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .sidebar-toc a:hover {
+            color: var(--accent2);
+            background: rgba(78, 205, 196, 0.06);
+        }
+        .main-content {
+            flex: 1;
+            padding: 18px 22px;
+            overflow-y: auto;
+            min-width: 0;
+        }
+
+        /* 内容区 */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+        .content-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .section-header {
+            margin-bottom: 18px;
+        }
+        .section-header h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .section-header .subtitle {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .card:hover {
+            border-color: var(--border-light);
+            box-shadow: var(--shadow), var(--shadow-glow);
+        }
+        .card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .card h3 {
+            font-size: 1rem;
+            margin: 14px 0 8px;
+            color: var(--accent);
+        }
+        .card p,
+        .card li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .hl-box,
+        .tip-box,
+        .dng-box {
+            border-radius: var(--radius-sm);
+            padding: 11px 15px;
+            margin: 10px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 0.85rem;
+        }
+        .hl-box {
+            background: rgba(240, 168, 64, 0.07);
+            border: 1px solid rgba(240, 168, 64, 0.3);
+            color: var(--accent);
+        }
+        .tip-box {
+            background: rgba(78, 205, 196, 0.06);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            color: var(--accent2);
+        }
+        .dng-box {
+            background: rgba(231, 76, 60, 0.06);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            color: #e74c3c;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 10px 0;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            min-width: 550px;
+        }
+        table th,
+        table td {
+            padding: 8px 11px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        table th {
+            background: var(--bg-input);
+            color: var(--accent);
+            font-weight: 700;
+            white-space: nowrap;
+            font-size: 0.78rem;
+        }
+        table td {
+            color: var(--text-secondary);
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin: 1px;
+        }
+        .badge-r {
+            background: #e74c3c22;
+            color: #e74c3c;
+            border: 1px solid #e74c3c44;
+        }
+        .badge-y {
+            background: #f0a84022;
+            color: #f0a840;
+            border: 1px solid #f0a84044;
+        }
+        .badge-g {
+            background: #2ecc7122;
+            color: #2ecc71;
+            border: 1px solid #2ecc7144;
+        }
+
+        /* 帕鲁卡片 */
+        .palu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 12px;
+        }
+        .palu-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        .palu-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(240, 168, 64, 0.15);
+        }
+        .palu-card .palu-emoji {
+            font-size: 2.6rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .palu-card .palu-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+        .palu-card .palu-loc {
+            font-size: 0.7rem;
+            color: var(--accent2);
+            margin: 3px 0;
+        }
+        .tier-badge {
+            position: absolute;
+            top: 7px;
+            right: 9px;
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+        }
+        .tier-s {
+            background: #ff6b6b;
+            color: #fff;
+        }
+        .tier-a {
+            background: #f0a840;
+            color: #0f1119;
+        }
+        .tier-b {
+            background: #5dade2;
+            color: #fff;
+        }
+        .shiny-icon {
+            font-size: 0.75rem;
+            margin-left: 3px;
+            color: #f0a840;
+        }
+
+        /* 地图 */
+        .map-container {
+            position: relative;
+            width: 100%;
+            background: #1a1f2c;
+            border-radius: var(--radius);
+            border: 2px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            touch-action: manipulation;
+        }
+        .map-canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            cursor: grab;
+            background: #1e2535;
+        }
+        .map-controls {
+            display: flex;
+            gap: 8px;
+            padding: 7px 10px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 0.76rem;
+        }
+        .map-legend {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--text-secondary);
+            margin-left: auto;
+        }
+        .map-legend span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .map-legend .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .map-tooltip {
+            position: absolute;
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-xs);
+            padding: 7px 11px;
+            pointer-events: none;
+            color: #fff;
+            font-size: 0.78rem;
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 20;
+            white-space: nowrap;
+        }
+        .map-detail-panel {
+            position: absolute;
+            bottom: 55px;
+            left: 10px;
+            right: 10px;
+            background: var(--bg-card);
+            border: 2px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 12px;
+            color: #fff;
+            display: none;
+            z-index: 25;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+        }
+        .map-detail-panel .close-detail {
+            position: absolute;
+            top: 5px;
+            right: 9px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .map-filter-btns {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .map-filter-btn {
+            padding: 3px 9px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+            font-family: var(--font-body);
+        }
+        .map-filter-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(240, 168, 64, 0.1);
+        }
+        .copy-coords-btn {
+            background: rgba(240, 168, 64, 0.2);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.66rem;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        /* 配种 */
+        .breed-calc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+        .breed-sel select {
+            padding: 8px 11px;
+            border-radius: var(--radius-xs);
+            border: 2px solid var(--border);
+            background: var(--bg-input);
+            color: #fff;
+            font-size: 0.88rem;
+            font-family: var(--font-body);
+            cursor: pointer;
+            appearance: none;
+            padding-right: 32px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23bcc3d0' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 9px center;
+        }
+        .breed-result {
+            background: rgba(78, 205, 196, 0.07);
+            border: 2px dashed var(--accent2);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            text-align: center;
+            min-width: 120px;
+            flex: 1;
+        }
+
+        /* 反馈区 */
+        .feedback-sec {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            margin-top: 14px;
+            margin-bottom: 14px;
+        }
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .rating-row button {
+            padding: 6px 16px;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: var(--transition);
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .rating-row button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(240, 168, 64, 0.08);
+        }
+        .cmt-form textarea {
+            width: 100%;
+            padding: 9px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            background: var(--bg-input);
+            color: #fff;
+            font-family: var(--font-body);
+            resize: vertical;
+            margin-bottom: 7px;
+        }
+        .cmt-form button {
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: none;
+            background: var(--accent);
+            color: #0f1119;
+            font-weight: 700;
+            cursor: pointer;
+            min-height: 38px;
+            transition: 0.2s;
+        }
+        .cmt-form button:hover {
+            background: #f8b84e;
+        }
+        .comment-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            padding: 9px 12px;
+            margin-bottom: 7px;
+            font-size: 0.82rem;
+        }
+        .comment-item .user {
+            font-weight: 600;
+            color: var(--accent);
+            margin-right: 7px;
+        }
+
+        /* 视频按钮组 (核心新增) */
+        .video-action-group {
+            margin: 20px 0 8px 0;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .video-btn {
+            color: white;
+            padding: 12px 22px;
+            border-radius: 28px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-bilibili {
+            background: linear-gradient(135deg, #fb7299, #f25d8e);
+            box-shadow: 0 4px 15px rgba(251, 114, 153, 0.4);
+        }
+        .btn-bilibili:hover {
+            box-shadow: 0 6px 20px rgba(251, 114, 153, 0.6);
+        }
+        .btn-youtube {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+        .btn-youtube:hover {
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+        }
+
+        /* 基地布局图 */
+        .base-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            max-width: 380px;
+            margin: 10px auto;
+            text-align: center;
+            font-size: 0.72rem;
+        }
+        .base-grid .cell {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-xs);
+            padding: 8px 4px;
+            color: var(--text-secondary);
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .base-grid .cell.terminal {
+            border-color: var(--accent);
+            background: rgba(240, 168, 64, 0.1);
+            color: var(--accent);
+            font-weight: 700;
+            grid-column: 2;
+        }
+        .base-grid .cell.bed {
+            border-color: var(--accent2);
+            background: rgba(78, 205, 196, 0.06);
+            color: var(--accent2);
+        }
+        .base-grid .cell.food {
+            border-color: #5dade2;
+            background: rgba(93, 173, 226, 0.06);
+            color: #5dade2;
+        }
+        .base-grid .cell.spring {
+            border-color: #f0a840;
+            background: rgba(240, 168, 64, 0.04);
+            color: #f0a840;
+        }
+
+        /* 全局反馈按钮 */
+        .global-fb-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: #0f1119;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(240, 168, 64, 0.4);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-height: 44px;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .global-fb-btn:hover {
+            background: #f8b84e;
+        }
+
+        /* 搜索高亮 */
+        .search-hl {
+            background: rgba(240, 168, 64, 0.45);
+            padding: 1px 3px;
+            border-radius: 3px;
+            color: #fff;
+            font-weight: 600;
+        }
+        .palu-card.hl-card {
+            border-color: var(--accent);
+            box-shadow: 0 0 22px rgba(240, 168, 64, 0.5);
+        }
+        .player-tip-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            margin-bottom: 7px;
+            font-size: 0.74rem;
+        }
+        .genetics-note {
+            background: rgba(240, 168, 64, 0.05);
+            border: 1px solid rgba(240, 168, 64, 0.22);
+            border-radius: var(--radius-sm);
+            padding: 9px 13px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--accent);
+            line-height: 1.8;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .filter-btn {
+            padding: 5px 12px;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.76rem;
+            font-weight: 500;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+        .filter-btn.active {
+            border-color: var(--accent);
+            background: rgba(240, 168, 64, 0.1);
+            color: var(--accent);
+        }
+        .site-footer {
+            text-align: center;
+            padding: 14px;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            border-top: 1px solid var(--border);
+            margin-top: 20px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 210px;
+                padding: 12px 8px;
+            }
+            .main-content {
+                padding: 12px;
+            }
+            .palu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: var(--bg-secondary);
+                flex-direction: column;
+                padding: 7px;
+                border-bottom: 2px solid var(--border);
+                z-index: 999;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .sidebar {
+                position: fixed;
+                top: var(--nav-height);
+                left: -100%;
+                width: 250px;
+                height: calc(100vh - var(--nav-height));
+                z-index: 900;
+                transition: left 0.3s;
+                box-shadow: var(--shadow);
+            }
+            .sidebar.open {
+                left: 0;
+            }
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                top: var(--nav-height);
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 800;
+            }
+            .sidebar-overlay.open {
+                display: block;
+            }
+            .breed-calc {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .palu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            .card {
+                padding: 13px;
+            }
+            .base-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 100%;
+                font-size: 0.65rem;
+                gap: 4px;
+            }
+            .base-grid .cell {
+                padding: 6px 2px;
+                min-height: 36px;
+            }
+            .global-fb-btn {
+                bottom: 14px;
+                right: 14px;
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+            .video-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        @media (max-width: 480px) {
+            .nav-logo {
+                font-size: 0.9rem;
+            }
+            .palu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .base-grid {
+                grid-template-columns: repeat(3, 1fr);
+                font-size: 0.6rem;
+                gap: 3px;
+            }
+            .base-grid .cell {
+                padding: 4px 1px;
+                min-height: 30px;
+            }
+            button {
+                min-height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 版本横幅 -->
+    <div class="ver-banner" id="verBanner">
+        <span>🎉 v0.3.5 已适配：空涡龙喷火频率削弱20% | 新增机械帕鲁攻略 | 火山地图标记更新</span>
+        <button class="close-ban" id="closeBanBtn">✕</button>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="top-nav">
+        <a href="#" class="nav-logo"><span class="logo-icon">🐉</span><span>帕鲁攻略站</span></a>
+        <div class="nav-search-wrap">
+            <span class="nav-search-icon">🔍</span>
+            <input type="text" class="nav-search" id="globalSearch" placeholder="搜索帕鲁、地图、配种、BOSS...">
+        </div>
+        <button class="hamburger" id="hamburgerBtn" aria-label="菜单">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a data-section="newbie" class="active">🎓入门</a></li>
+            <li><a data-section="palu-dex">📖图鉴</a></li>
+            <li><a data-section="map">🗺️地图</a></li>
+            <li><a data-section="breeding">🧬配种</a></li>
+            <li><a data-section="boss-guide">⚔️BOSS</a></li>
+            <li><a data-section="base-building">🏗️基地</a></li>
+            <li><a data-section="mechanics">📚机制</a></li>
+            <li><a data-section="tips">💡技巧</a></li>
+        </ul>
+    </nav>
+
+    <!-- 侧边栏遮罩 -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- 主体布局 -->
+    <div class="app-wrap">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-title">📋 新手成长路径</div>
+            <ul class="sidebar-nav" id="sidebarNav">
+                <li><a data-section="newbie" class="sidebar-active">🎓 新手入门</a></li>
+                <li><a data-section="palu-dex">📖 帕鲁图鉴</a></li>
+                <li><a data-section="map">🗺️ 世界地图</a></li>
+                <li><a data-section="breeding">🧬 配种计算</a></li>
+                <li><a data-section="boss-guide">⚔️ BOSS攻略</a></li>
+                <li><a data-section="base-building">🏗️ 基地建设</a></li>
+                <li><a data-section="mechanics">📚 机制详解</a></li>
+                <li><a data-section="tips">💡 实用技巧</a></li>
+            </ul>
+            <div class="sidebar-toc" id="sidebarToc">
+                <div class="sidebar-title">📑 本页目录</div>
+                <div id="tocLinks"></div>
+            </div>
+            <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:10px;">
+                <div class="sidebar-title">👥 玩家分享</div>
+                <div id="playerTipsSidebar"></div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+            <!-- ===== 新手入门 ===== -->
+            <article class="content-section active" id="section-newbie">
+                <div class="section-header"><h1>🎓 新手开荒与基础生存指南</h1><p class="subtitle">从零开始，掌握生存之道</p></div>
+                <div class="card anchor-target" id="newbie-location">
+                    <h2>📍 基地选址建议</h2>
+                    <p>推荐初始台地南部大平原，平坦开阔、资源充足。</p>
+                    <div class="hl-box"><span>📍</span><div><strong>推荐坐标：(200, -300)</strong><br>地势平坦·树木矿石丰富·威胁等级低</div></div>
+                </div>
+                <div class="card anchor-target" id="newbie-stats">
+                    <h2>📊 属性加点优先级</h2>
+                    <div class="table-wrap"><table><thead><tr><th>属性</th><th>优先级</th><th>说明</th></tr></thead><tbody><tr><td>负重</td><td>⭐⭐⭐⭐⭐</td><td>优先加到800+</td></tr><tr><td>HP</td><td>⭐⭐⭐⭐</td><td>加到1500左右</td></tr><tr><td>体力</td><td>⭐⭐⭐</td><td>中期补足</td></tr></tbody></table></div>
+                </div>
+                <div class="feedback-sec">
+                    <div class="rating-row"><span>这篇攻略对你有帮助吗？</span><button class="helpful-btn">✅ 有用 (248)</button><button class="unhelpful-btn">❌ 无用 (12)</button></div>
+                    <div class="cmt-form"><textarea placeholder="分享你的使用体验..."></textarea><button>提交评论</button></div>
+                    <div class="comment-item"><span class="user">训练师小李</span>2小时前<p>负重优先真的太重要了！</p></div>
+                </div>
+            </article>
+
+            <!-- ===== 帕鲁图鉴 ===== -->
+            <article class="content-section" id="section-palu-dex">
+                <div class="section-header"><h1>📖 帕鲁图鉴与筛选系统</h1><p class="subtitle">按属性/工作/强度筛选，✨闪光概率与捕捉技巧</p></div>
+                <div class="card">
+                    <div class="filter-bar" id="dexFilter">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="火">🔥火</button><button class="filter-btn" data-filter="水">💧水</button><button class="filter-btn" data-filter="草">🌿草</button><button class="filter-btn" data-filter="电">⚡电</button><button class="filter-btn" data-filter="地">⛰️地</button><button class="filter-btn" data-filter="龙">🐉龙</button><button class="filter-btn" data-filter="暗">🌑暗</button><button class="filter-btn" data-filter="采矿">⛏️采矿</button><button class="filter-btn" data-filter="生火">🔥生火</button><button class="filter-btn" data-filter="搬运">🚚搬运</button>
+                    </div>
+                    <div class="palu-grid" id="paluGrid"></div>
+                </div>
+                <div class="feedback-sec"><div class="rating-row"><span>图鉴数据准确吗？</span><button class="helpful-btn">✅ 有用 (189)</button></div></div>
+            </article>
+
+            <!-- ===== 世界地图 ===== -->
+            <article class="content-section" id="section-map">
+                <div class="section-header"><h1>🗺️ 交互式世界地图</h1><p class="subtitle">点击标记查看详情 | 支持筛选与坐标复制 | 🖱️拖拽·滚轮缩放</p></div>
+                <div class="card">
+                    <div class="map-container" id="mapContainer">
+                        <canvas id="mapCanvas" class="map-canvas" width="800" height="500" aria-label="幻兽帕鲁世界地图"></canvas>
+                        <div class="map-tooltip" id="mapTooltip"></div>
+                        <div class="map-detail-panel" id="mapDetailPanel"><button class="close-detail" id="closeDetailBtn">✕</button><div id="mapDetailContent"></div></div>
+                    </div>
+                    <div class="map-controls">
+                        <div class="map-filter-btns" id="mapFilterBtns">
+                            <button class="map-filter-btn active" data-map-filter="all">全部</button><button class="map-filter-btn" data-map-filter="resource">🟡资源</button><button class="map-filter-btn" data-map-filter="boss">🔴BOSS</button><button class="map-filter-btn" data-map-filter="teleport">🔵传送点</button><button class="map-filter-btn" data-map-filter="safe">🟢安全区</button>
+                        </div>
+                        <div class="map-legend"><span><span class="dot" style="background:#f0a840;"></span>资源</span><span><span class="dot" style="background:#e74c3c;"></span>BOSS</span><span><span class="dot" style="background:#4ecdc4;"></span>传送点</span></div>
+                    </div>
+                </div>
+                <div class="feedback-sec"><div class="rating-row"><span>地图标记准确吗？</span><button class="helpful-btn">✅ 有用 (320)</button></div></div>
+            </article>
+
+            <!-- ===== 配种计算 ===== -->
+            <article class="content-section" id="section-breeding">
+                <div class="section-header"><h1>🧬 配种计算器与遗传规则</h1><p class="subtitle">正向/反向查询，含闪光概率预测与遗传机制说明</p></div>
+                <div class="card"><h2>🔬 正向查询</h2><div class="breed-calc"><div class="breed-sel"><label>父系</label><select id="parent1Select"></select></div><span style="font-size:1.6rem;">➕</span><div class="breed-sel"><label>母系</label><select id="parent2Select"></select></div><span style="font-size:1.6rem;">=</span><div class="breed-result" id="breedingResultBox"><span>❓</span><span>等待选择...</span></div></div></div>
+                <div class="card"><h2>🔍 反向查询</h2><div class="breed-sel" style="max-width:280px;"><label>目标帕鲁</label><select id="reverseTargetSelect"></select></div><div id="reverseResults" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:5px;"></div></div>
+                <div class="card">
+                    <h2>📝 遗传规则详解</h2>
+                    <div class="genetics-note">
+                        <strong>🔬 配种值系统：</strong>每个帕鲁有隐藏的"配种值"，后代配种值≈(父值+母值)/2，匹配最接近的帕鲁种类。<br>
+                        <strong>🧬 技能继承：</strong>稀有词条（传说/稀有）继承概率约15%-25%，普通词条约40%-60%。<br>
+                        <strong>📊 属性浮动：</strong>子代HP和攻击力在父母范围内浮动，约5%概率突破上限。<br>
+                        <strong>✨ 闪光率：</strong>同种配种×1.5倍，连续同种3代以上再提升0.5%。
+                    </div>
+                </div>
+                <div class="feedback-sec"><div class="rating-row"><span>配种公式准确吗？</span><button class="helpful-btn">✅ 有用 (156)</button></div></div>
+            </article>
+
+            <!-- ===== BOSS攻略 (视频链接已替换为B站/YouTube) ===== -->
+            <article class="content-section" id="section-boss-guide">
+                <div class="section-header"><h1>⚔️ BOSS战斗攻略</h1><p class="subtitle">视频演示·逃课打法·推荐装备·多人联机策略</p></div>
+
+                <!-- 猛犸象 -->
+                <div class="card anchor-target" id="boss-mammoth">
+                    <h2>🐘 猛犸象 Lv.38</h2>
+                    <p><span class="badge badge-r">高危</span> 雪山北部 | 冰属性 | 刷新：2小时</p>
+                    <div><strong>🛡️ 推荐装备：</strong>抗寒内衣、高级盾牌、火属性帕鲁球×20</div>
+                    <div><strong>👥 推荐团队：</strong>🔥熔岩兽 + 🔥火绒狐 + 🛡️遁甲犀（坦克）</div>
+                    <div><strong>👨‍👩‍👧 多人联机：</strong>1人飞行吸引火力，3人地面输出。暴风雪AOE约15米，站位需分散。</div>
+                    <div class="tip-box"><span>💡</span><div><strong>逃课打法：</strong>将猛犸象引至北侧大树后，冲锋会被树干挡住。站树上用远程武器输出，它无法攻击高处目标。</div></div>
+                    <!-- 视频按钮组 -->
+                    <div class="video-action-group">
+                        <a href="https://search.bilibili.com/all?keyword=幻兽帕鲁%20猛犸象%20逃课%20打法&order=click" target="_blank" class="video-btn btn-bilibili">
+                            📺 B站高清实战 (逃课/卡树)
+                        </a>
+                        <a href="https://www.youtube.com/results?search_query=Palworld+Mammoth+Boss+4K&sp=CAMSAhAB" target="_blank" class="video-btn btn-youtube">
+                            ▶️ YouTube 4K无伤演示
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 空涡龙 -->
+                <div class="card anchor-target" id="boss-dragon">
+                    <h2>🐉 空涡龙 Lv.50</h2>
+                    <p><span class="badge badge-r">高危</span> 火山高空 | 龙/火 | 刷新：3小时 | ⚠️v0.3.5喷火频率削弱20%</p>
+                    <div><strong>🛡️ 推荐装备：</strong>抗热内衣、冰属性帕鲁球×30、高耐久滑翔伞</div>
+                    <div><strong>👥 推荐团队：</strong>💧覆海龙 + ❄️企丸丸 + ⚡迅雷鸟（打断）</div>
+                    <div><strong>👨‍👩‍👧 多人联机：</strong>2人飞行牵制，2人地面冰属性输出。龙息扇形约120度，锁定后立即横向闪避。</div>
+                    <div class="tip-box"><span>💡</span><div><strong>逃课打法：</strong>引至火山口岩浆池边缘，地形限制无法升空。冰属性连续攻击可冻结在地面。也可利用传送点旁岩缝卡住龙身。</div></div>
+                    <div class="video-action-group">
+                        <a href="https://search.bilibili.com/all?keyword=幻兽帕鲁%20空涡龙%20v0.3.5%20讨伐&order=click" target="_blank" class="video-btn btn-bilibili">
+                            📺 B站高清讨伐 (v0.3.5新版)
+                        </a>
+                        <a href="https://www.youtube.com/results?search_query=Palworld+Xenogard+Boss+4K&sp=CAMSAhAB" target="_blank" class="video-btn btn-youtube">
+                            ▶️ YouTube 4K多人联机
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 战冠企鹅 -->
+                <div class="card anchor-target" id="boss-penguin">
+                    <h2>🐧 战冠企鹅 Lv.25</h2>
+                    <p><span class="badge badge-y">中危</span> 海岸洞穴 | 水/冰 | 刷新：1.5小时</p>
+                    <div><strong>🛡️ 推荐装备：</strong>电属性帕鲁球×15、皮甲套装</div>
+                    <div><strong>👥 推荐团队：</strong>⚡迅雷鸟 + 任意远程帕鲁</div>
+                    <div class="tip-box"><span>💡</span><div><strong>逃课打法：</strong>洞穴内绕石柱走位躲避冰锥。将企鹅引至洞穴最深处，狭窄通道可卡住滑铲路径。</div></div>
+                    <div class="video-action-group">
+                        <a href="https://search.bilibili.com/all?keyword=幻兽帕鲁%20战冠企鹅%20刷魂%20路线&order=click" target="_blank" class="video-btn btn-bilibili">
+                            📺 B站高清速刷 (刷魂路线)
+                        </a>
+                        <a href="https://www.youtube.com/results?search_query=Palworld+Penking+Boss+4K&sp=CAMSAhAB" target="_blank" class="video-btn btn-youtube">
+                            ▶️ YouTube 4K洞穴走位
+                        </a>
+                    </div>
+                </div>
+
+                <div class="feedback-sec"><div class="rating-row"><span>攻略有帮助吗？</span><button class="helpful-btn">✅ 有用 (210)</button></div></div>
+            </article>
+
+            <!-- ===== 基地建设 ===== -->
+            <article class="content-section" id="section-base-building">
+                <div class="section-header"><h1>🏗️ 基地建设与管理</h1><p class="subtitle">布局规划·自动化流水线·防NPC偷蛋</p></div>
+                <div class="card anchor-target" id="base-automation">
+                    <h2>⚙️ 自动化工作推荐</h2>
+                    <div class="table-wrap"><table><thead><tr><th>工作</th><th>帕鲁</th><th>评级</th></tr></thead><tbody><tr><td>生火</td><td>熔岩兽</td><td>S</td></tr><tr><td>采矿</td><td>遁甲犀</td><td>S</td></tr><tr><td>搬运</td><td>空涡龙</td><td>S</td></tr><tr><td>浇水</td><td>覆海龙</td><td>S</td></tr><tr><td>种植</td><td>花冠龙</td><td>A</td></tr></tbody></table></div>
+                </div>
+                <div class="card anchor-target" id="base-layout">
+                    <h2>🏠 集中式基地布局图</h2>
+                    <p>终端机居中，床铺围绕，食物舱靠近工作区，温泉分散布置。</p>
+                    <div class="base-grid">
+                        <div class="cell spring">♨️ 温泉</div><div class="cell bed">🛏️ 床铺区</div><div class="cell spring">♨️ 温泉</div>
+                        <div class="cell bed">🛏️ 床铺</div><div class="cell terminal">🏛️ 终端机</div><div class="cell food">🍖 食物舱</div>
+                        <div class="cell">⛏️ 采矿机</div><div class="cell">🪓 伐木场</div><div class="cell">🔧 工作台</div>
+                    </div>
+                    <div class="tip-box"><span>💡</span><div>床铺离终端机越近，帕鲁往返休息时间越短。食物舱放终端机与工作区之间。温泉至少2个，分散布置避免排队。</div></div>
+                </div>
+                <div class="card anchor-target" id="base-defense">
+                    <h2>🛡️ 防NPC偷蛋建筑</h2>
+                    <ul><li><strong>双层围墙：</strong>外围2层木墙，中间留1米空隙。</li><li><strong>陷阱走廊：</strong>入口设篝火+尖刺陷阱。</li><li><strong>空中防线：</strong>基地上方搭建天花板。</li><li><strong>警报系统：</strong>终端机旁放噪音发生器。</li></ul>
+                </div>
+                <div class="feedback-sec"><div class="rating-row"><span>布局建议实用吗？</span><button class="helpful-btn">✅ 有用 (98)</button></div></div>
+            </article>
+
+            <!-- ===== 机制详解 ===== -->
+            <article class="content-section" id="section-mechanics">
+                <div class="section-header"><h1>📚 游戏机制详解</h1><p class="subtitle">帕鲁之魂·科技树·属性克制·饱腹度管理</p></div>
+                <div class="card anchor-target" id="mech-souls">
+                    <h2>💎 帕鲁之魂获取指南</h2>
+                    <ul><li><strong>获取途径：</strong>击败野外首领（15%-30%）、地下城宝箱、NPC任务、分解多余帕鲁。</li><li><strong>使用优先级：</strong>主力战斗帕鲁→主动技能槽→被动词条槽→飞行坐骑加速技能。</li><li><strong>刷取建议：</strong>战冠企鹅(Lv.25)最易刷魂，刷新快难度低，每天可刷3-5次。</li></ul>
+                    <div class="hl-box"><span>💡</span><div>v0.3.5新增机械帕鲁之魂，击败火山区域机械帕鲁获得，用于解锁机械类特殊技能。</div></div>
+                </div>
+                <div class="card anchor-target" id="mech-tech">
+                    <h2>🔧 科技树解锁优先级</h2>
+                    <div class="table-wrap"><table><thead><tr><th>阶段</th><th>优先解锁</th><th>说明</th></tr></thead><tbody><tr><td>前期Lv1-15</td><td>基础工具→木墙→简易床→篝火</td><td>保障生存和初级基地</td></tr><tr><td>中期Lv16-30</td><td>超级帕鲁球→温泉→高级武器→抗性内衣</td><td>提升捕捉和生存力</td></tr><tr><td>后期Lv31-50</td><td>大师球→自动化设备→飞行鞍具→高级防御塔</td><td>资源自动化，挑战高难</td></tr></tbody></table></div>
+                </div>
+                <div class="card anchor-target" id="mech-types">
+                    <h2>📊 属性克制表</h2>
+                    <div class="table-wrap"><table><thead><tr><th>攻击属性</th><th>克制</th><th>被克制</th></tr></thead><tbody><tr><td>🔥火</td><td>草、冰</td><td>水</td></tr><tr><td>💧水</td><td>火</td><td>草、电</td></tr><tr><td>🌿草</td><td>水、地</td><td>火</td></tr><tr><td>⚡电</td><td>水</td><td>地</td></tr><tr><td>⛰️地</td><td>电、火</td><td>草、水</td></tr><tr><td>🐉龙</td><td>龙</td><td>冰</td></tr><tr><td>❄️冰</td><td>龙</td><td>火</td></tr></tbody></table></div>
+                </div>
+                <div class="feedback-sec"><div class="rating-row"><span>机制解析清楚吗？</span><button class="helpful-btn">✅ 有用 (134)</button></div></div>
+            </article>
+
+            <!-- ===== 实用技巧 ===== -->
+            <article class="content-section" id="section-tips">
+                <div class="section-header"><h1>💡 进阶技巧合集</h1><p class="subtitle">10+实用技巧助你成为帕鲁大师</p></div>
+                <div class="card"><h2>⚡ 帕鲁秒复活</h2><p>将倒下帕鲁放入终端机再取出，满血复活并重置技能冷却。</p></div>
+                <div class="card"><h2>🔄 刷新坐骑技能CD</h2><p>飞行中按下马键立即重新骑乘，可重置冲刺冷却，实现无限高速飞行。</p></div>
+                <div class="card"><h2>🪂 滑翔后摇取消</h2><p>落地前按下翻滚键，取消硬直，快速衔接奔跑或攻击。</p></div>
+                <div class="card"><h2>🗡️ 无限体力战斗</h2><p>骑乘帕鲁时切换武器不消耗体力，BOSS战可持续输出。</p></div>
+                <div class="card"><h2>🏔️ 卡地形抓BOSS</h2><p>将BOSS引至狭窄地形或树后，死角投球大幅提高捕捉率。</p></div>
+                <div class="card"><h2>🍖 食物保鲜</h2><p>熟肉放入饲料箱并指派冰属性帕鲁，保质期延长3倍。</p></div>
+                <div class="card"><h2>📦 快速搬家</h2><p>拆除终端机前将帕鲁全部存入仓库，重建后直接取出。</p></div>
+                <div class="card"><h2>🛡️ 防御塔搭建</h2><p>基地四周设木墙并放置篝火，有效阻止野生帕鲁入侵。</p></div>
+                <div class="card"><h2>⚙️ 自动化采矿</h2><p>钻头鼠或遁甲犀放入采矿机，配合运输帕鲁实现全自动矿石采集。</p></div>
+                <div class="card"><h2>🌙 夜间安全出行</h2><p>制作火把并骑乘火属性帕鲁，提高夜间视野避免暗属性偷袭。</p></div>
+                <div class="feedback-sec">
+                    <div class="rating-row"><span>这些技巧有用吗？</span><button class="helpful-btn">✅ 有用 (267)</button></div>
+                    <div class="cmt-form"><textarea placeholder="分享你自己的独家技巧..."></textarea><button>分享技巧</button></div>
+                    <div class="comment-item"><span class="user">帕鲁大师</span>3天前<p>补充：火山区域用冰帕鲁降温可减少食物消耗。</p></div>
+                </div>
+            </article>
+
+            <div id="noResultsMsg" style="display:none;text-align:center;padding:40px;"><p style="font-size:3rem;">🔍</p><p>未找到与"<strong id="searchKwDisplay"></strong>"相关的内容</p><p style="font-size:0.8rem;color:var(--text-muted);">试试搜索：空涡龙、配种、帕鲁之魂、基地布局</p></div>
+        </main>
+    </div>
+
+    <!-- 全局反馈按钮 -->
+    <button class="global-fb-btn" id="globalFbBtn">💬 反馈建议</button>
+
+    <!-- 报告弹窗 -->
+    <div id="reportModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;justify-content:center;align-items:center;">
+        <div style="background:var(--bg-card);border-radius:var(--radius);padding:22px;max-width:480px;width:90%;">
+            <h3>⚠️ 报告错误或更新建议</h3>
+            <select id="reportType" style="width:100%;margin:10px 0;padding:9px;background:var(--bg-input);color:#fff;border:1px solid var(--border);border-radius:8px;"><option>攻略内容过时</option><option>坐标位置错误</option><option>帕鲁属性错误</option><option>其他问题</option></select>
+            <textarea id="reportDesc" placeholder="详细描述问题..." style="width:100%;height:90px;background:var(--bg-input);color:#fff;border:1px solid var(--border);border-radius:8px;padding:9px;"></textarea>
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;"><button onclick="document.getElementById('reportModal').style.display='none'" style="background:transparent;border:1px solid var(--border);color:#fff;padding:8px 18px;border-radius:50px;">取消</button><button onclick="alert('感谢反馈！');document.getElementById('reportModal').style.display='none'" style="background:var(--accent);border:none;padding:8px 18px;border-radius:50px;font-weight:700;">提交报告</button></div>
+        </div>
+    </div>
+
+    <footer class="site-footer"><p>🎮 幻兽帕鲁攻略站 | 玩家共建·内容持续更新 | 适配 v0.3.5 | 空涡龙喷火频率削弱20%已更新</p></footer>
+
+    <script>
+        (function() {
+            // ========== 帕鲁数据库 ==========
+            const paluDB = [
+                { id: 'mianyouyou', name: '棉悠悠', emoji: '🐑', type: '草', tier: 'B', hp: 80, atk: 60,
+                    work: '种植/搬运', loc: '初始台地 (180,-280)', bv: 150, sr: '1.2%', tip: '背击+低血量，成功率提升50%' },
+                { id: 'daodanmao', name: '捣蛋猫', emoji: '🐱', type: '暗', tier: 'B', hp: 70, atk: 75, work: '手工/伐木',
+                    loc: '初始台地 (220,-310)', bv: 140, sr: '1.0%', tip: '夜间出没，暗属性帕鲁球效果更佳' },
+                { id: 'qiwanwan', name: '企丸丸', emoji: '🐧', type: '水/冰', tier: 'A', hp: 100, atk: 85, work: '浇水/冷却',
+                    loc: '海岸线 (350,-150)', bv: 170, sr: '0.8%', tip: '水中背击触发冰冻，捕捉率+25%' },
+                { id: 'huoronghu', name: '火绒狐', emoji: '🦊', type: '火', tier: 'A', hp: 75, atk: 95, work: '生火/烹饪',
+                    loc: '火山外围 (450,200)', bv: 160, sr: '1.1%', tip: '白天高温时段活跃，水属性攻击降低攻击力' },
+                { id: 'kongwolong', name: '空涡龙', emoji: '🐉', type: '龙/火', tier: 'S', hp: 180, atk: 150,
+                    work: '搬运/飞行', loc: '火山高空 (500,250)', bv: 300, sr: '0.2%', tip: '先击落至地面，冰属性帕鲁围攻' },
+                { id: 'zhanguanqie', name: '战冠企鹅', emoji: '👑🐧', type: '水/冰', tier: 'A', hp: 130, atk: 110,
+                    work: '伐木/手工', loc: '海岸洞穴 (380,-120)', bv: 210, sr: '0.5%', tip: '洞穴狭窄，利用墙壁卡位投球' },
+                { id: 'dunjiaxi', name: '遁甲犀', emoji: '🦏', type: '地', tier: 'A', hp: 160, atk: 100, work: '采矿/搬运',
+                    loc: '矿山区域 (300,100)', bv: 200, sr: '0.9%', tip: '采矿时背部甲壳变脆，趁机攻击' },
+                { id: 'xunleiniao', name: '迅雷鸟', emoji: '⚡🐦', type: '电', tier: 'A', hp: 90, atk: 120, work: '搬运/发电',
+                    loc: '高原 (150,250)', bv: 185, sr: '1.0%', tip: '雷雨天气出现概率提高' },
+                { id: 'rongyanshou', name: '熔岩兽', emoji: '🔥🐗', type: '火', tier: 'S', hp: 150, atk: 140,
+                    work: '生火/采矿', loc: '火山深处 (480,220)', bv: 280, sr: '0.3%', tip: '冰属性攻击冷却外壳，降低防御' },
+                { id: 'fuhailong', name: '覆海龙', emoji: '🌊🐉', type: '水/龙', tier: 'S', hp: 170, atk: 145,
+                work: '浇水/搬运', loc: '深海区 (550,-200)', bv: 290, sr: '0.4%', tip: '潜水接近，电属性可使其麻痹' },
+                { id: 'huaguanlong', name: '花冠龙', emoji: '🌸🦖', type: '草', tier: 'A', hp: 110, atk: 80,
+                    work: '种植/采集', loc: '花海 (100,-150)', bv: 175, sr: '1.3%', tip: '晴天花香吸引，可放置花朵诱饵' },
+                { id: 'zuanshushu', name: '钻头鼠', emoji: '🐭🔧', type: '地', tier: 'B', hp: 65, atk: 70, work: '采矿/手工',
+                    loc: '矿山入口 (280,90)', bv: 130, sr: '1.5%', tip: '小型帕鲁，普通球背击即可' },
+            ];
+            const breedFormulas = [
+                { p1: 'mianyouyou', p2: 'daodanmao', c: 'huoronghu' }, { p1: 'mianyouyou', p2: 'qiwanwan',
+                    c: 'huaguanlong' }, { p1: 'daodanmao', p2: 'qiwanwan', c: 'dunjiaxi' }, { p1: 'huoronghu',
+                    p2: 'qiwanwan', c: 'xunleiniao' }, { p1: 'dunjiaxi', p2: 'xunleiniao',
+                c: 'zhanguanqie' }, { p1: 'rongyanshou', p2: 'fuhailong', c: 'kongwolong' }, { p1: 'zhanguanqie',
+                    p2: 'dunjiaxi', c: 'rongyanshou' }, { p1: 'huoronghu', p2: 'dunjiaxi', c: 'rongyanshou' },
+                { p1: 'xunleiniao', p2: 'huaguanlong', c: 'fuhailong' }, { p1: 'mianyouyou', p2: 'zuanshushu',
+                    c: 'daodanmao' }, { p1: 'daodanmao', p2: 'huoronghu', c: 'xunleiniao' }, { p1: 'qiwanwan',
+                    p2: 'huoronghu', c: 'dunjiaxi' }, { p1: 'fuhailong', p2: 'kongwolong', c: 'kongwolong' },
+                { p1: 'rongyanshou', p2: 'kongwolong', c: 'kongwolong' },
+            ];
+
+            function getPalu(id) { return paluDB.find(p => p.id === id); }
+
+            // ========== 图鉴渲染 ==========
+            function renderPaluGrid(filter = 'all') {
+                const grid = document.getElementById('paluGrid');
+                if (!grid) return;
+                const filtered = paluDB.filter(p => filter === 'all' || p.type.includes(filter) || p.work.includes(
+                    filter) || p.tier === filter);
+                grid.innerHTML = filtered.map(p => `
+                    <div class="palu-card" data-palu-id="${p.id}">
+                        <span class="tier-badge tier-${p.tier.toLowerCase()}">${p.tier}级</span>
+                        <span class="palu-emoji">${p.emoji}</span>
+                        <div class="palu-name">${p.name}<span class="shiny-icon">✨${p.sr}</span></div>
+                        <div class="palu-loc">📍${p.loc}</div>
+                        <div style="font-size:0.7rem;color:var(--accent);">🎯${p.tip}</div>
+                    </div>
+                `).join('');
+                grid.querySelectorAll('.palu-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        switchSection('breeding');
+                        setTimeout(() => { const s = document.getElementById(
+                                'reverseTargetSelect');
+                            if (s) { s.value = card.dataset.paluId;
+                                s.dispatchEvent(new Event('change')); } }, 300);
+                    });
+                });
+            }
+
+            function popSelect(id) {
+                const sel = document.getElementById(id);
+                if (!sel) return;
+                sel.innerHTML = '<option value="">请选择...</option>' + paluDB.map(p =>
+                    `<option value="${p.id}">${p.emoji} ${p.name}</option>`).join('');
+            }
+
+            function queryBreed(p1Id, p2Id) {
+                if (!p1Id || !p2Id) return null;
+                const f = breedFormulas.find(f => (f.p1 === p1Id && f.p2 === p2Id) || (f.p1 === p2Id && f.p2 ===
+                p1Id));
+                if (f) return getPalu(f.c);
+                const p1 = getPalu(p1Id),
+                    p2 = getPalu(p2Id);
+                if (!p1 || !p2) return null;
+                return paluDB.reduce((a, b) => Math.abs(a.bv - (p1.bv + p2.bv) / 2) < Math.abs(b.bv - (p1.bv + p2.bv) /
+                    2) ? a : b);
+            }
+
+            function updateBreedResult() {
+                const p1 = document.getElementById('parent1Select')?.value,
+                    p2 = document.getElementById('parent2Select')?.value;
+                const box = document.getElementById('breedingResultBox');
+                if (!box) return;
+                if (!p1 || !p2) { box.innerHTML = '<span>❓</span><span>等待选择...</span>'; return; }
+                if (p1 === p2) { const p = getPalu(p1);
+                    box.innerHTML =
+                        `<span style="font-size:2rem;">${p.emoji}</span><span>${p.name}</span><div style="font-size:0.72rem;">同种配种|✨闪光率:${p.sr}(×1.5倍)</div>`; return; }
+                const r = queryBreed(p1, p2);
+                box.innerHTML = r ?
+                    `<span style="font-size:2rem;">${r.emoji}</span><span>${r.name}</span><div style="font-size:0.72rem;">✨闪光概率:${r.sr}</div>` :
+                    '<span>🤔</span><span>未知组合</span>';
+            }
+
+            function updateReverse() {
+                const sel = document.getElementById('reverseTargetSelect'),
+                    div = document.getElementById('reverseResults');
+                if (!sel || !div) return;
+                const id = sel.value;
+                if (!id) { div.innerHTML = '<span style="color:var(--text-muted);">请选择目标帕鲁</span>'; return; }
+                const target = getPalu(id);
+                const formulas = breedFormulas.filter(f => f.c === id);
+                const seen = new Set();
+                const unique = [...formulas, { p1: id, p2: id, c: id }].filter(f => { const k = [f.p1, f.p2].sort()
+                        .join('-'); if (seen.has(k)) return false;
+                    seen.add(k); return true; });
+                div.innerHTML = unique.map(f => { const a = getPalu(f.p1),
+                        b = getPalu(f.p2); return `<span style="background:var(--bg-input);padding:5px 11px;border-radius:50px;margin:2px;font-size:0.78rem;">${a.emoji}${a.name}+${b.emoji}${b.name}</span>`; }
+                    ).join('') + (target ?
+                    `<div style="margin-top:5px;font-size:0.75rem;color:var(--accent);">目标✨闪光率:${target.sr} | 同种配种×1.5倍</div>` :
+                    '');
+            }
+
+            // ========== 板块切换 ==========
+            function switchSection(name) {
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                document.getElementById('section-' + name)?.classList.add('active');
+                document.querySelectorAll('.nav-links a, .sidebar-nav a').forEach(a => a.classList.remove('active',
+                    'sidebar-active'));
+                document.querySelector(`.nav-links a[data-section="${name}"]`)?.classList.add('active');
+                document.querySelector(`.sidebar-nav a[data-section="${name}"]`)?.classList.add('sidebar-active');
+                document.getElementById('mainContent').scrollTop = 0;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                updateTOC(name);
+                document.getElementById('noResultsMsg').style.display = 'none';
+                closeMobileSidebar();
+                document.querySelectorAll('.search-hl').forEach(el => { const p = el.parentNode; if (p) { p.replaceChild(
+                            document.createTextNode(el.textContent), el);
+                        p.normalize(); } });
+            }
+
+            function updateTOC(name) {
+                const div = document.getElementById('tocLinks');
+                if (!div) return;
+                const sec = document.getElementById('section-' + name);
+                if (!sec) { div.innerHTML = ''; return; }
+                const heads = sec.querySelectorAll('.anchor-target');
+                div.innerHTML = heads.length ? Array.from(heads).map(h => { const txt = h.querySelector('h2')
+                        ?.textContent || h.textContent.trim().substring(0, 20); return `<a href="#${h.id}">${txt}</a>`; })
+                    .join('') : '<span style="font-size:0.7rem;color:var(--text-muted);">无子目录</span>';
+            }
+
+            function closeMobileSidebar() { document.getElementById('sidebar')?.classList.remove('open');
+                document.getElementById('sidebarOverlay')?.classList.remove('open'); }
+
+            // ========== 地图系统 ==========
+            const mapPoints = [
+                { x: 120, y: 380, type: 'resource', label: '木材丰富区', desc: '大量树木', color: '#f0a840',
+                    danger: 'safe', tip: '推荐：棉悠悠、花冠龙', coords: '(120,380)' },
+                { x: 300, y: 150, type: 'resource', label: '矿石矿区', desc: '铁矿密集', color: '#f0a840',
+                    danger: 'medium', tip: '推荐：遁甲犀、钻头鼠', coords: '(300,150)' },
+                { x: 480, y: 220, type: 'boss', label: '空涡龙', desc: 'Lv.50龙/火BOSS', color: '#e74c3c',
+                    danger: 'high', tip: '弱点：水/冰，掉落飞行鞍具', coords: '(480,220)' },
+                { x: 380, y: 350, type: 'boss', label: '战冠企鹅', desc: 'Lv.25水/冰BOSS', color: '#e74c3c',
+                    danger: 'medium', tip: '弱点：电，洞穴卡位投球', coords: '(380,350)' },
+                { x: 200, y: 300, type: 'teleport', label: '初始台地传送', desc: '快速旅行点', color: '#4ecdc4',
+                    danger: 'safe', tip: '附近基础资源丰富', coords: '(200,300)' },
+                { x: 450, y: 180, type: 'teleport', label: '火山传送点', desc: '火山入口', color: '#4ecdc4',
+                    danger: 'high', tip: '携带抗热装备', coords: '(450,180)' },
+                { x: 550, y: 350, type: 'resource', label: '稀有矿石', desc: '硫磺、石英', color: '#f0a840',
+                    danger: 'medium', tip: '需高级镐子', coords: '(550,350)' },
+            ];
+            let mapScale = 1,
+                mapOX = 0,
+                mapOY = 0,
+                isDragging = false,
+                dragSX = 0,
+                dragSY = 0,
+                selPoint = null,
+                mapFilter = 'all',
+                lastTD = 0;
+
+            function drawMap() {
+                const cv = document.getElementById('mapCanvas');
+                if (!cv) return;
+                const ctx = cv.getContext('2d'),
+                    w = cv.width,
+                    h = cv.height;
+                ctx.clearRect(0, 0, w, h);
+                ctx.save();
+                ctx.translate(mapOX, mapOY);
+                ctx.scale(mapScale, mapScale);
+                ctx.fillStyle = '#1e2535';
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = '#2a6041';
+                ctx.fillRect(50, 250, 200, 200);
+                ctx.fillStyle = '#4a3728';
+                ctx.fillRect(350, 100, 250, 180);
+                ctx.fillStyle = '#2a4a6b';
+                ctx.fillRect(500, 300, 250, 150);
+                ctx.strokeStyle = '#5a6a7a';
+                ctx.lineWidth = 1;
+                for (let i = 0; i < w; i += 60) { ctx.beginPath();
+                    ctx.moveTo(i, 0);
+                    ctx.lineTo(i, h);
+                    ctx.stroke(); }
+                for (let j = 0; j < h; j += 60) { ctx.beginPath();
+                    ctx.moveTo(0, j);
+                    ctx.lineTo(w, j);
+                    ctx.stroke(); }
+                const pts = mapFilter === 'all' ? mapPoints : mapPoints.filter(p => mapFilter === 'safe' ? p
+                    .danger === 'safe' : p.type === mapFilter);
+                pts.forEach(p => {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    ctx.strokeStyle = p.color;
+                    ctx.globalAlpha = 0.3;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 14, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.globalAlpha = 1;
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 9px "PingFang SC","Microsoft YaHei"';
+                    ctx.fillText(p.label, p.x + 12, p.y + 4);
+                    if (selPoint && selPoint.x === p.x && selPoint.y === p.y) { ctx.strokeStyle = '#fff';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 11, 0, Math.PI * 2);
+                        ctx.stroke(); }
+                });
+                ctx.restore();
+            }
+
+            function showDetail(p) {
+                const panel = document.getElementById('mapDetailPanel'),
+                    content = document.getElementById('mapDetailContent');
+                if (!panel || !content) return;
+                selPoint = p;
+                content.innerHTML =
+                    `<strong>${p.label}</strong><br>📍坐标:${p.coords}<button class="copy-coords-btn" data-coords="${p.coords}">📋复制</button><br>${p.desc}<br><span style="color:var(--accent);">💡${p.tip||''}</span>`;
+                panel.style.display = 'block';
+                content.querySelector('.copy-coords-btn')?.addEventListener('click', e => { e.stopPropagation();
+                    navigator.clipboard.writeText(p.coords).then(() => alert('坐标已复制！')); });
+                drawMap();
+            }
+
+            function hideDetail() { document.getElementById('mapDetailPanel').style.display = 'none';
+                selPoint = null;
+                drawMap(); }
+
+            function setupMap() {
+                const cv = document.getElementById('mapCanvas'),
+                    tt = document.getElementById('mapTooltip');
+                if (!cv) return;
+                const gp = (cx, cy) => { const r = cv.getBoundingClientRect(); return { x: (cx - r.left) * (cv.width / r
+                            .width), y: (cy - r.top) * (cv.height / r.height) }; };
+                cv.addEventListener('mousedown', e => { isDragging = true;
+                    dragSX = e.clientX - mapOX;
+                    dragSY = e.clientY - mapOY;
+                    cv.style.cursor = 'grabbing'; });
+                window.addEventListener('mouseup', () => { isDragging = false;
+                    cv.style.cursor = 'grab'; });
+                window.addEventListener('mousemove', e => { if (!isDragging) return;
+                    mapOX = e.clientX - dragSX;
+                    mapOY = e.clientY - dragSY;
+                    drawMap(); });
+                cv.addEventListener('wheel', e => { e.preventDefault();
+                    mapScale *= e.deltaY < 0 ? 1.1 : 0.9;
+                    mapScale = Math.min(2.5, Math.max(0.5, mapScale));
+                    drawMap(); });
+                cv.addEventListener('mousemove', e => { if (isDragging) return; const p = gp(e.clientX, e.clientY),
+                        wx = (p.x - mapOX) / mapScale,
+                        wy = (p.y - mapOY) / mapScale; const hit = mapPoints.find(m => Math.hypot(m.x - wx, m.y -
+                            wy) < 15); if (hit) { tt.style.display = 'block';
+                        tt.style.left = (e.clientX - cv.getBoundingClientRect().left + 15) + 'px';
+                        tt.style.top = (e.clientY - cv.getBoundingClientRect().top - 30) + 'px';
+                        tt.innerHTML = `<strong>${hit.label}</strong><br>${hit.desc}`; } else tt.style.display =
+                        'none'; });
+                cv.addEventListener('click', e => { const p = gp(e.clientX, e.clientY),
+                        wx = (p.x - mapOX) / mapScale,
+                        wy = (p.y - mapOY) / mapScale; const hit = mapPoints.find(m => Math.hypot(m.x - wx, m.y -
+                            wy) < 15);
+                    hit ? showDetail(hit) : hideDetail(); });
+                cv.addEventListener('touchstart', e => { e.preventDefault(); if (e.touches.length === 1) { isDragging =
+                        true;
+                        dragSX = e.touches[0].clientX - mapOX;
+                        dragSY = e.touches[0].clientY - mapOY; } else if (e.touches.length === 2) { isDragging =
+                        false;
+                        lastTD = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e
+                            .touches[1].clientY); } }, { passive: false });
+                cv.addEventListener('touchmove', e => { e.preventDefault(); if (e.touches.length === 1 && isDragging) {
+                        mapOX = e.touches[0].clientX - dragSX;
+                        mapOY = e.touches[0].clientY - dragSY;
+                        drawMap(); } else if (e.touches.length === 2) { const d = Math.hypot(e.touches[0].clientX -
+                            e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (lastTD >
+                            0) mapScale *= d / lastTD;
+                        mapScale = Math.min(2.5, Math.max(0.5, mapScale));
+                        lastTD = d;
+                        drawMap(); } }, { passive: false });
+                cv.addEventListener('touchend', () => { isDragging = false;
+                    lastTD = 0; });
+                document.getElementById('closeDetailBtn')?.addEventListener('click', hideDetail);
+                document.getElementById('mapFilterBtns')?.addEventListener('click', e => { if (e.target.classList
+                        .contains('map-filter-btn')) { document.querySelectorAll('#mapFilterBtns .map-filter-btn')
+                            .forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        mapFilter = e.target.dataset.mapFilter;
+                        hideDetail();
+                        drawMap(); } });
+                drawMap();
+            }
+
+            // ========== 增强搜索 ==========
+            function performSearch(kw) {
+                document.querySelectorAll('.search-hl').forEach(el => { const p = el.parentNode; if (p) { p.replaceChild(
+                            document.createTextNode(el.textContent), el);
+                        p.normalize(); } });
+                document.querySelectorAll('.palu-card.hl-card').forEach(c => c.classList.remove('hl-card'));
+                if (!kw || kw.trim().length < 1) {
+                    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                    document.getElementById('section-newbie')?.classList.add('active');
+                    document.getElementById('noResultsMsg').style.display = 'none';
+                    updateTOC('newbie');
+                    return;
+                }
+                const k = kw.trim().toLowerCase();
+                const mp = paluDB.find(p => p.name.toLowerCase().includes(k));
+                if (mp) {
+                    switchSection('palu-dex');
+                    document.querySelectorAll('#dexFilter .filter-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelector('#dexFilter .filter-btn[data-filter="all"]')?.classList.add('active');
+                    renderPaluGrid('all');
+                    setTimeout(() => {
+                        const c = document.querySelector(`.palu-card[data-palu-id="${mp.id}"]`);
+                        if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            c.classList.add('hl-card');
+                            setTimeout(() => c.classList.remove('hl-card'), 3500); }
+                    }, 200);
+                    document.getElementById('noResultsMsg').style.display = 'none';
+                    return;
+                }
+                let found = false;
+                document.querySelectorAll('.content-section').forEach(sec => {
+                    const text = sec.textContent.toLowerCase();
+                    const match = text.includes(k);
+                    sec.classList.toggle('active', match);
+                    if (match) {
+                        found = true;
+                        highlightInSection(sec, k);
+                    }
+                });
+                document.getElementById('noResultsMsg').style.display = found ? 'none' : 'block';
+                if (!found) {
+                    document.getElementById('searchKwDisplay').textContent = kw.trim();
+                }
+                if (found) {
+                    const firstVis = document.querySelector('.content-section.active');
+                    if (firstVis) {
+                        const secName = firstVis.id.replace('section-', '');
+                        updateTOC(secName);
+                        document.querySelectorAll('.nav-links a, .sidebar-nav a').forEach(a => a.classList
+                            .remove('active', 'sidebar-active'));
+                        document.querySelector(`.nav-links a[data-section="${secName}"]`)?.classList.add(
+                            'active');
+                        document.querySelector(`.sidebar-nav a[data-section="${secName}"]`)?.classList.add(
+                            'sidebar-active');
+                    }
+                }
+            }
+
+            function highlightInSection(sec, kw) {
+                const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, null, false);
+                const textNodes = [];
+                while (walker.nextNode()) {
+                    const node = walker.currentNode;
+                    if (node.parentElement && !['SCRIPT', 'STYLE', 'INPUT', 'SELECT', 'TEXTAREA', 'OPTION'].includes(
+                            node.parentElement.tagName) &&
+                        !node.parentElement.classList.contains('search-hl') && node.textContent.trim().length > 0) {
+                        textNodes.push(node);
+                    }
+                }
+                textNodes.forEach(node => {
+                    const text = node.textContent;
+                    const regex = new RegExp(`(${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+                    if (regex.test(text)) {
+                        const frag = document.createDocumentFragment();
+                        const parts = text.split(regex);
+                        parts.forEach(part => {
+                            if (part.toLowerCase() === kw.toLowerCase()) {
+                                const mark = document.createElement('mark');
+                                mark.className = 'search-hl';
+                                mark.textContent = part;
+                                frag.appendChild(mark);
+                            } else { frag.appendChild(document.createTextNode(part)); }
+                        });
+                        node.parentNode.replaceChild(frag, node);
+                    }
+                });
+            }
+
+            // ========== 玩家分享侧边栏 ==========
+            function renderPlayerTips() {
+                const c = document.getElementById('playerTipsSidebar');
+                if (!c) return;
+                c.innerHTML = [{ u: '帕鲁猎人', t: '火山建家先用冰帕鲁降温，建筑损耗降低30%。', v: 24 }, { u: '飞行大师',
+                    t: '空涡龙冲刺后立刻下马再上马，可无限加速。', v: 18 }].map(x => `
+                    <div class="player-tip-card"><div><span style="color:var(--accent);">👤${x.u}</span></div><div>${x.t}</div><div style="font-size:0.68rem;color:var(--text-muted);">👍${x.v}人赞同</div></div>
+                `).join('');
+            }
+
+            // ========== 初始化 ==========
+            function init() {
+                renderPaluGrid();
+                popSelect('parent1Select');
+                popSelect('parent2Select');
+                popSelect('reverseTargetSelect');
+                document.getElementById('parent1Select')?.addEventListener('change', updateBreedResult);
+                document.getElementById('parent2Select')?.addEventListener('change', updateBreedResult);
+                document.getElementById('reverseTargetSelect')?.addEventListener('change', updateReverse);
+                document.querySelectorAll('.nav-links a, .sidebar-nav a').forEach(a => a.addEventListener('click',
+                    function(e) { e.preventDefault();
+                        switchSection(this.dataset.section); }));
+                document.getElementById('hamburgerBtn')?.addEventListener('click', () => { ['navLinks', 'sidebar',
+                        'sidebarOverlay'
+                    ].forEach(id => document.getElementById(id)?.classList.toggle('open')); });
+                document.getElementById('sidebarOverlay')?.addEventListener('click', closeMobileSidebar);
+                const si = document.getElementById('globalSearch');
+                let t;
+                si?.addEventListener('input', function() { clearTimeout(t);
+                    t = setTimeout(() => performSearch(this.value), 300); });
+                si?.addEventListener('keydown', function(e) { if (e.key === 'Escape') { this.value = '';
+                        performSearch('');
+                        this.blur(); } });
+                document.getElementById('dexFilter')?.addEventListener('click', e => { if (e.target.classList
+                        .contains('filter-btn')) { document.querySelectorAll('#dexFilter .filter-btn').forEach(b =>
+                            b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        renderPaluGrid(e.target.dataset.filter); } });
+                document.getElementById('closeBanBtn')?.addEventListener('click', () => document.getElementById(
+                    'verBanner').style.display = 'none');
+                setupMap();
+                updateTOC('newbie');
+                renderPlayerTips();
+                document.getElementById('globalFbBtn')?.addEventListener('click', () => document.getElementById(
+                    'reportModal').style.display = 'flex');
+                document.querySelectorAll('.helpful-btn, .unhelpful-btn').forEach(b => b.addEventListener('click',
+                e => { e.preventDefault();
+                    alert('感谢反馈！'); }));
+                document.addEventListener('keydown', function(e) { if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                        e.preventDefault();
+                        document.getElementById('globalSearch')?.focus(); } });
+                console.log('🐉 幻兽帕鲁攻略站 V3.5 - 视频链接已更新为B站/YouTube');
+            }
+            document.addEventListener('DOMContentLoaded', init);
+        })();
+    </script>
+</body>
+</html>
